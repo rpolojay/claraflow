@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaraFlow | 24/7 WhatsApp AI Automation & Digital Toolkits</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --danger: #f43f5e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-toggle {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #042f2e;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-light);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 3.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 660px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Calculator Section */
+    .calc-section {
+      padding: 3rem 0 5rem;
+    }
+
+    .calc-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 860px) {
+      .calc-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .calc-header h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .calc-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .control-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .control-value {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+      background: var(--surface-light);
+      border-radius: 5px;
+    }
+
+    .select-box {
+      width: 100%;
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    /* Results Panel */
+    .results-card {
+      background: linear-gradient(145deg, #162033, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-block {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 1rem;
+    }
+
+    .metric-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-loss {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--danger);
+    }
+
+    .metric-gain {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .metric-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Offers Grid */
+    .offers {
+      padding: 3rem 0 5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 1.75rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.93rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Lead Capture Modal / Form Section */
+    .cta-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.75rem 2rem;
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .cta-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .lead-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 540px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .lead-form input {
+      flex: 1 1 240px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .form-feedback {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">Clara<span>Flow</span></div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-toggle" aria-label="Switch Language">EN / ES</button>
+        <a href="#contact" class="btn" data-i18n="navCta">Agendar Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="badge" data-i18n="heroBadge">Automatización IA en WhatsApp 24/7 para Clínicas y Servicios</div>
+      <h1 data-i18n="heroTitle">Deja de perder pacientes y clientes por responder tarde en WhatsApp</h1>
+      <p data-i18n="heroSubtitle">Implementamos asistentes de IA que responden en menos de 5 segundos, resuelven dudas de precios y agendan citas directamente en tu calendario—o descarga nuestras plantillas listas para instalar.</p>
+      <div class="hero-cta">
+        <a href="#calculator" class="btn" data-i18n="heroBtnPrimary">Calcular Ingresos Perdidos</a>
+        <a href="#solutions" class="btn btn-outline" data-i18n="heroBtnSecondary">Ver Soluciones y Plantillas</a>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section id="calculator" class="calc-section container">
+      <div class="calc-wrapper">
+        <div>
+          <div class="calc-header">
+            <h2 data-i18n="calcTitle">Calculadora de Ingresos Perdidos en WhatsApp</h2>
+            <p data-i18n="calcDesc">Ajusta los datos de tu clínica o negocio para estimar cuánto dinero se pierde cada mes por demoras en atención.</p>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="lblLeads">Consultas nuevas por WhatsApp al mes</span>
+              <span class="control-value" id="valLeads">250</span>
+            </div>
+            <input type="range" id="inputLeads" min="30" max="1500" step="10" value="250" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="lblDelay">Tiempo promedio de primera respuesta</span>
+              <span class="control-value" id="valDelay">2 horas</span>
+            </div>
+            <select id="inputDelay" class="select-box">
+              <option value="0.08" data-i18n="opt5m">Menos de 5 minutos (8% fuga)</option>
+              <option value="0.22" data-i18n="opt30m">15 a 30 minutos (22% fuga)</option>
+              <option value="0.38" selected data-i18n="opt2h">1 a 3 horas (38% fuga)</option>
+              <option value="0.55" data-i18n="opt6h">Más de 4 horas / Día siguiente (55% fuga)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="lblTicket">Valor promedio por paciente / cliente cerrado</span>
+              <span class="control-value" id="valTicket">$650,000 COP</span>
+            </div>
+            <input type="range" id="inputTicket" min="100000" max="5000000" step="50000" value="650000" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span data-i18n="lblCloseRate">Tasa de cierre actual (cuando sí se atiende a tiempo)</span>
+              <span class="control-value" id="valCloseRate">25%</span>
+            </div>
+            <input type="range" id="inputCloseRate" min="5" max="60" step="5" value="25" />
+          </div>
+        </div>
+
+        <div class="results-card">
+          <div>
+            <div class="metric-block">
+              <div class="metric-title" data-i18n="resLostLeadsTitle">Prospectos perdidos por demora / mes</div>
+              <div class="metric-loss" id="outLostLeads">95 leads</div>
+              <div class="metric-sub" data-i18n="resLostLeadsSub">El 78% de los pacientes agenda con el primer negocio que responde.</div>
+            </div>
+
+            <div class="metric-block">
+              <div class="metric-title" data-i18n="resMonthlyLossTitle">Ingresos mensuales que dejas sobre la mesa</div>
+              <div class="metric-loss" id="outMonthlyLoss">$15,437,500 COP</div>
+              <div class="metric-sub" id="outAnnualLoss">Equivale a $185,250,000 COP al año</div>
+            </div>
+
+            <div class="metric-block">
+              <div class="metric-title" data-i18n="resRecoveredTitle">Potencial recuperable con IA 24/7 (70%)</div>
+              <div class="metric-gain" id="outRecovered">+$10,806,250 COP / mes</div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn" style="text-align:center;" data-i18n="resCta">Recuperar Estos Ingresos Ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Business Models Section -->
+    <section id="solutions" class="offers container">
+      <div class="section-title">
+        <h2 data-i18n="solTitle">Dos Formas de Automatizar tu Operación</h2>
+        <p data-i18n="solSubtitle">Elige implementación llave en mano para tu clínica o descarga nuestros sistemas para instalarlos tú mismo.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- B2B Done-For-You -->
+        <div class="card">
+          <div>
+            <div class="card-tag" data-i18n="b2bTag">Servicio B2B Llave en Mano</div>
+            <h3 data-i18n="b2bTitle">Recepcionista IA en WhatsApp 24/7</h3>
+            <p data-i18n="b2bDesc">Diseñamos, entrenamos y conectamos tu agente oficial de WhatsApp directamente con tu agenda y CRM en menos de 7 días.</p>
+            <ul class="feature-list">
+              <li data-i18n="b2bF1">Respuesta instantánea en texto y notas de voz 24/7</li>
+              <li data-i18n="b2bF2">Agendamiento y reprogramación automática en Google Calendar</li>
+              <li data-i18n="b2bF3">Recordatorios automáticos 24h antes para reducir inasistencias</li>
+              <li data-i18n="b2bF4">Soporte mensual, ajustes de prompts y panel de métricas</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn" style="text-align:center;" data-i18n="b2bCta">Solicitar Diagnóstico Gratuito</a>
+        </div>
+
+        <!-- Digital Products & Toolkits -->
+        <div class="card">
+          <div>
+            <div class="card-tag" data-i18n="digTag">Herramientas y Cursos Digitales (EN / ES)</div>
+            <h3 data-i18n="digTitle">Kits de Automatización n8n y Guías Prácticas</h3>
+            <p data-i18n="digDesc">¿Prefieres implementarlo internamente? Descarga nuestras plantillas JSON probadas en producción y mini-cursos paso a paso.</p>
+            <ul class="feature-list">
+              <li data-i18n="digF1">Flujos exportables para n8n + WhatsApp Cloud API</li>
+              <li data-i18n="digF2">Biblioteca de prompts bilingües para clínicas y servicios</li>
+              <li data-i18n="digF3">Mini-curso en video de instalación sin código complejo</li>
+              <li data-i18n="digF4">Acceso inmediato y actualizaciones incluidas</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-outline" style="text-align:center;" data-i18n="digCta">Explorar Kits Digitales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Capture -->
+    <section id="contact" class="container">
+      <div class="cta-banner">
+        <h2 data-i18n="ctaTitle">Recibe tu Reporte ROI + Demo Interactivo en WhatsApp</h2>
+        <p data-i18n="ctaDesc">Déjanos tu correo o WhatsApp para enviarte el desglose de tu cálculo y acceso inmediato a nuestro bot de demostración.</p>
+        <form class="lead-form" id="leadForm">
+          <input type="text" id="leadContact" required placeholder="Tu correo o número de WhatsApp" data-i18n-placeholder="inputPlaceholder" />
+          <button type="submit" class="btn" data-i18n="formBtn">Enviar Demo</button>
+        </form>
+        <div class="form-feedback" id="formFeedback" data-i18n="formSuccess">¡Listo! Hemos registrado tu solicitud y preparado tu reporte ROI.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 ClaraFlow Studio & Digital Tools. <span data-i18n="footerNote">Todos los derechos reservados.</span></p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      es: {
+        navCta: "Agendar Demo",
+        heroBadge: "Automatización IA en WhatsApp 24/7 para Clínicas y Servicios",
+        heroTitle: "Deja de perder pacientes y clientes por responder tarde en WhatsApp",
+        heroSubtitle: "Implementamos asistentes de IA que responden en menos de 5 segundos, resuelven dudas de precios y agendan citas directamente en tu calendario—o descarga nuestras plantillas listas para instalar.",
+        heroBtnPrimary: "Calcular Ingresos Perdidos",
+        heroBtnSecondary: "Ver Soluciones y Plantillas",
+        calcTitle: "Calculadora de Ingresos Perdidos en WhatsApp",
+        calcDesc: "Ajusta los datos de tu clínica o negocio para estimar cuánto dinero se pierde cada mes por demoras en atención.",
+        lblLeads: "Consultas nuevas por WhatsApp al mes",
+        lblDelay: "Tiempo promedio de primera respuesta",
+        opt5m: "Menos de 5 minutos (8% fuga)",
+        opt30m: "15 a 30 minutos (22% fuga)",
+        opt2h: "1 a 3 horas (38% fuga)",
+        opt6h: "Más de 4 horas / Día siguiente (55% fuga)",
+        lblTicket: "Valor promedio por paciente / cliente cerrado",
+        lblCloseRate: "Tasa de cierre actual (cuando sí se atiende a tiempo)",
+        resLostLeadsTitle: "Prospectos perdidos por demora / mes",
+        resLostLeadsSub: "El 78% de los pacientes agenda con el primer negocio que responde.",
+        resMonthlyLossTitle: "Ingresos mensuales que dejas sobre la mesa",
+        resRecoveredTitle: "Potencial recuperable con IA 24/7 (70%)",
+        resCta: "Recuperar Estos Ingresos Ahora",
+        solTitle: "Dos Formas de Automatizar tu Operación",
+        solSubtitle: "Elige implementación llave en mano para tu clínica o descarga nuestros sistemas para instalarlos tú mismo.",
+        b2bTag: "Servicio B2B Llave en Mano",
+        b2bTitle: "Recepcionista IA en WhatsApp 24/7",
+        b2bDesc: "Diseñamos, entrenamos y conectamos tu agente oficial de WhatsApp directamente con tu agenda y CRM en menos de 7 días.",
+        b2bF1: "Respuesta instantánea en texto y notas de voz 24/7",
+        b2bF2: "Agendamiento y reprogramación automática en Google Calendar",
+        b2bF3: "Recordatorios automáticos 24h antes para reducir inasistencias",
+        b2bF4: "Soporte mensual, ajustes de prompts y panel de métricas",
+        b2bCta: "Solicitar Diagnóstico Gratuito",
+        digTag: "Herramientas y Cursos Digitales (EN / ES)",
+        digTitle: "Kits de Automatización n8n y Guías Prácticas",
+        digDesc: "¿Prefieres implementarlo internamente? Descarga nuestras plantillas JSON probadas en producción y mini-cursos paso a paso.",
+        digF1: "Flujos exportables para n8n + WhatsApp Cloud API",
+        digF2: "Biblioteca de prompts bilingües para clínicas y servicios",
+        digF3: "Mini-curso en video de instalación sin código complejo",
+        digF4: "Acceso inmediato y actualizaciones incluidas",
+        digCta: "Explorar Kits Digitales",
+        ctaTitle: "Recibe tu Reporte ROI + Demo Interactivo en WhatsApp",
+        ctaDesc: "Déjanos tu correo o WhatsApp para enviarte el desglose de tu cálculo y acceso inmediato a nuestro bot de demostración.",
+        inputPlaceholder: "Tu correo o número de WhatsApp",
+        formBtn: "Enviar Demo",
+        formSuccess: "¡Listo! Hemos registrado tu solicitud y preparado tu reporte ROI.",
+        footerNote: "Todos los derechos reservados."
+      },
+      en: {
+        navCta: "Book a Demo",
+        heroBadge: "24/7 WhatsApp AI Automation for Clinics & Service Businesses",
+        heroTitle: "Stop losing patients and high-value clients to slow WhatsApp replies",
+        heroSubtitle: "We deploy AI receptionists that reply in under 5 seconds, answer treatment pricing questions, and book appointments directly into your calendar—or grab our plug-and-play templates.",
+        heroBtnPrimary: "Calculate Lost Revenue",
+        heroBtnSecondary: "Explore Solutions & Kits",
+        calcTitle: "Missed WhatsApp Lead ROI Calculator",
+        calcDesc: "Adjust your clinic or business metrics below to estimate how much monthly revenue slips away due to response delays.",
+        lblLeads: "New monthly WhatsApp inquiries",
+        lblDelay: "Average first-response time",
+        opt5m: "Under 5 minutes (8% drop-off)",
+        opt30m: "15 to 30 minutes (22% drop-off)",
+        opt2h: "1 to 3 hours (38% drop-off)",
+        opt6h: "4+ hours / Next day (55% drop-off)",
+        lblTicket: "Average patient / client lifetime value",
+        lblCloseRate: "Current close rate (when answered promptly)",
+        resLostLeadsTitle: "Leads lost to slow replies / month",
+        resLostLeadsSub: "78% of patients book with the very first clinic that responds.",
+        resMonthlyLossTitle: "Monthly revenue left on the table",
+        resRecoveredTitle: "Recoverable potential with 24/7 AI (70%)",
+        resCta: "Recover This Revenue Now",
+        solTitle: "Two Ways to Automate Your Operations",
+        solSubtitle: "Choose done-for-you implementation for your business or download our production-tested templates to deploy yourself.",
+        b2bTag: "Done-For-You B2B Service",
+        b2bTitle: "24/7 AI WhatsApp Receptionist",
+        b2bDesc: "We build, train, and connect your official WhatsApp AI agent directly to your calendar and CRM in under 7 days.",
+        b2bF1: "Instant 24/7 replies in text and voice notes",
+        b2bF2: "Automated booking & rescheduling in Google Calendar",
+        b2bF3: "Automated 24-hour reminders to cut no-shows",
+        b2bF4: "Monthly support, prompt tuning & analytics dashboard",
+        b2bCta: "Request Free Audit",
+        digTag: "Digital Toolkits & Courses (EN / ES)",
+        digTitle: "n8n Automation Kits & Implementation Guides",
+        digDesc: "Prefer building in-house? Download our production-ready JSON workflows and step-by-step video walkthroughs.",
+        digF1: "Ready-to-import workflows for n8n + WhatsApp Cloud API",
+        digF2: "Bilingual prompt library for clinics & service agencies",
+        digF3: "Step-by-step video setup mini-course",
+        digF4: "Instant download with lifetime updates",
+        digCta: "Browse Digital Toolkits",
+        ctaTitle: "Get Your ROI Breakdown + Interactive WhatsApp Demo",
+        ctaDesc: "Enter your email or WhatsApp number to receive your custom ROI report and instant access to test our live AI receptionist.",
+        inputPlaceholder: "Your email or WhatsApp number",
+        formBtn: "Send Demo",
+        formSuccess: "Done! Your request is registered and your ROI report is ready.",
+        footerNote: "All rights reserved."
+      }
+    };
+
+    let currentLang = 'es';
+
+    const inputLeads = document.getElementById('inputLeads');
+    const inputDelay = document.getElementById('inputDelay');
+    const inputTicket = document.getElementById('inputTicket');
+    const inputCloseRate = document.getElementById('inputCloseRate');
+
+    const valLeads = document.getElementById('valLeads');
+    const valDelay = document.getElementById('valDelay');
+    const valTicket = document.getElementById('valTicket');
+    const valCloseRate = document.getElementById('valCloseRate');
+
+    const outLostLeads = document.getElementById('outLostLeads');
+    const outMonthlyLoss = document.getElementById('outMonthlyLoss');
+    const outAnnualLoss = document.getElementById('outAnnualLoss');
+    const outRecovered = document.getElementById('outRecovered');
+
+    function formatCurrency(amount) {
+      if (currentLang === 'es') {
+        return '$' + Math.round(amount).toLocaleString('es-CO') + ' COP';
+      } else {
+        // Convert COP baseline (~4,000 COP = 1 USD) for clean USD presentation
+        const usd = Math.round(amount / 4000);
+        return '$' + usd.toLocaleString('en-US') + ' USD';
+      }
+    }
+
+    function updateCalculator() {
+      const leads = parseInt(inputLeads.value, 10);
+      const dropOffRate = parseFloat(inputDelay.value);
+      const ticketCOP = parseInt(inputTicket.value, 10);
+      const closeRate = parseInt(inputCloseRate.value, 10) / 100;
+
+      valLeads.textContent = leads.toLocaleString();
+      valDelay.textContent = inputDelay.options[inputDelay.selectedIndex].text.split('(')[0].trim();
+      valTicket.textContent = formatCurrency(ticketCOP);
+      valCloseRate.textContent = (closeRate * 100) + '%';
+
+      const lostLeads = Math.round(leads * dropOffRate);
+      const lostCustomers = lostLeads * closeRate;
+      const monthlyLoss = lostCustomers * ticketCOP;
+      const annualLoss = monthlyLoss * 12;
+      const recovered = monthlyLoss * 0.70;
+
+      outLostLeads.textContent = `${lostLeads} ${currentLang === 'es' ? 'prospectos' : 'leads'}`;
+      outMonthlyLoss.textContent = formatCurrency(monthlyLoss);
+      outAnnualLoss.textContent = currentLang === 'es'
+        ? `Equivale a ${formatCurrency(annualLoss)} al año`
+        : `Equals ${formatCurrency(annualLoss)} per year`;
+      outRecovered.textContent = `+${formatCurrency(recovered)} / ${currentLang === 'es' ? 'mes' : 'mo'}`;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      updateCalculator();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    });
+
+    [inputLeads, inputDelay, inputTicket, inputCloseRate].forEach(el => {
+      el.addEventListener('input', updateCalculator);
+    });
+
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = document.getElementById('leadContact').value.trim();
+      if (!contact) return;
+      document.getElementById('formFeedback').style.display = 'block';
+      document.getElementById('leadContact').value = '';
+    });
+
+    // Initialize
+    applyLanguage('es');
+  </script>
+</body>
+</html>
