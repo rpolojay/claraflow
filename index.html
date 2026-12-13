@@ -21,7 +21,6 @@
       --warm: #b45309;
       --warm-tint: #fffbeb;
       --danger: #be123c;
-      --danger-tint: #fff1f2;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(28, 36, 48, 0.06);
     }
@@ -47,14 +46,14 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
     /* Header */
     header {
-      background: rgba(250, 249, 246, 0.92);
+      background: rgba(250, 249, 246, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -116,7 +115,7 @@
       background: var(--primary);
       color: #ffffff;
       font-weight: 600;
-      padding: 0.72rem 1.35rem;
+      padding: 0.75rem 1.35rem;
       border-radius: 10px;
       text-decoration: none;
       border: none;
@@ -130,6 +129,12 @@
       transform: translateY(-1px);
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
@@ -141,10 +146,23 @@
       color: var(--text);
     }
 
-    /* Hero */
+    /* Hero Split with Photo */
     .hero {
-      padding: 4.5rem 0 3.5rem;
-      text-align: center;
+      padding: 4rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
     }
 
     .pill {
@@ -156,33 +174,91 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
-      line-height: 1.16;
-      max-width: 780px;
-      margin: 0 auto 1.25rem;
+      font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+      line-height: 1.15;
+      margin-bottom: 1.15rem;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.12rem;
-      max-width: 630px;
-      margin: 0 auto 2.1rem;
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
     }
 
     .hero-cta {
       display: flex;
-      gap: 0.9rem;
-      justify-content: center;
+      gap: 0.85rem;
       flex-wrap: wrap;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .floating-chat {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      box-shadow: 0 14px 30px rgba(28, 36, 48, 0.12);
+      max-width: 290px;
+    }
+
+    @media (max-width: 600px) {
+      .floating-chat {
+        position: static;
+        margin-top: 1rem;
+        max-width: 100%;
+      }
+      .hero-img {
+        height: 300px;
+      }
+    }
+
+    .chat-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .chat-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .chat-text {
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.45;
     }
 
     /* Calculator */
     .calc-section {
-      padding: 2rem 0 4.5rem;
+      padding: 2.5rem 0 4.5rem;
     }
 
     .calc-card {
@@ -316,9 +392,66 @@
       margin-top: 0.3rem;
     }
 
-    /* Two Ways Section */
+    /* Human Context Note with Photo */
+    .story-section {
+      margin: 1rem 0 4rem;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 768px) {
+      .story-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .story-img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-content {
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 4px solid var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .story-content {
+        border-left: none;
+        border-top: 4px solid var(--primary);
+        padding: 1.75rem;
+      }
+    }
+
+    .story-content p {
+      font-size: 1.06rem;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+
+    .story-author {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Two Ways Section with Card Photos */
     .section {
-      padding: 3.5rem 0 4.5rem;
+      padding: 2.5rem 0 4.5rem;
     }
 
     .section-head {
@@ -339,19 +472,35 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
     }
 
     .offer-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 2.1rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow);
+    }
+
+    .card-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .card-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .eyebrow {
@@ -362,7 +511,7 @@
       background: var(--warm-tint);
       padding: 0.25rem 0.7rem;
       border-radius: 6px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .offer-card h3 {
@@ -395,27 +544,6 @@
       left: 0;
       color: var(--primary);
       font-weight: 700;
-    }
-
-    /* Human Note / Quote */
-    .note-box {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 12px 12px 0;
-      padding: 1.75rem 2rem;
-      margin: 1rem 0 4rem;
-    }
-
-    .note-box p {
-      font-size: 1.02rem;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .note-author {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
     }
 
     /* Contact Box */
@@ -495,14 +623,30 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero with Subject-Matched Photo -->
     <section class="hero container">
-      <span class="pill" data-i18n="heroBadge">Atención al paciente y cliente sin esperas</span>
-      <h1 data-i18n="heroTitle">Cuando un paciente escribe por WhatsApp, cada minuto cuenta</h1>
-      <p data-i18n="heroSubtitle">Ayudamos a clínicas y negocios de servicios a responder al instante con un asistente cálido y bien entrenado que resuelve dudas y agenda citas—o te damos las plantillas para instalarlo tú mismo.</p>
-      <div class="hero-cta">
-        <a href="#calculator" class="btn" data-i18n="heroBtnPrimary">Calcular cuánto estás dejando ir</a>
-        <a href="#solutions" class="btn btn-secondary" data-i18n="heroBtnSecondary">Conocer las opciones</a>
+      <div class="hero-grid">
+        <div>
+          <span class="pill" data-i18n="heroBadge">Atención al paciente y cliente sin esperas</span>
+          <h1 data-i18n="heroTitle">Cuando un paciente escribe por WhatsApp, cada minuto cuenta</h1>
+          <p data-i18n="heroSubtitle">Ayudamos a clínicas y negocios de servicios a responder al instante con un asistente cálido y bien entrenado que resuelve dudas y agenda citas—o te damos las plantillas para instalarlo tú mismo.</p>
+          <div class="hero-cta">
+            <a href="#calculator" class="btn" data-i18n="heroBtnPrimary">Calcular cuánto estás dejando ir</a>
+            <a href="#solutions" class="btn btn-secondary" data-i18n="heroBtnSecondary">Conocer las opciones</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-img"
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+            alt="Especialista de clínica atendiendo consultas con calidez"
+          />
+          <div class="floating-chat">
+            <div class="chat-badge" data-i18n="chatBadge">WhatsApp · Respuesta en 4 seg</div>
+            <div class="chat-text" data-i18n="chatPreview">“¡Hola Laura! Tenemos disponibilidad mañana a las 10:30 a.m. para tu valoración. ¿Te reservo ese espacio?”</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -578,15 +722,23 @@
       </div>
     </section>
 
-    <!-- Human Context Note -->
-    <section class="container">
-      <div class="note-box">
-        <p data-i18n="quoteText">“Tu equipo de recepción no necesita trabajar más horas; necesita dejar de responder 40 veces al día cuánto cuesta una valoración o dónde queda el consultorio, para dedicarse a atender bien a quien ya está en silla.”</p>
-        <div class="note-author" data-i18n="quoteAuthor">— Equipo ClaraFlow · Bogotá & Global</div>
+    <!-- Human Context Story with Clinic Reception Photo -->
+    <section class="story-section container">
+      <div class="story-card">
+        <img
+          class="story-img"
+          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+          alt="Equipo de recepción de clínica organizando citas"
+          loading="lazy"
+        />
+        <div class="story-content">
+          <p data-i18n="quoteText">“Tu equipo de recepción no necesita trabajar más horas; necesita dejar de responder 40 veces al día cuánto cuesta una valoración o dónde queda el consultorio, para dedicarse a atender bien a quien ya está en silla.”</p>
+          <div class="story-author" data-i18n="quoteAuthor">— Equipo ClaraFlow · Bogotá & Global</div>
+        </div>
       </div>
     </section>
 
-    <!-- Offers -->
+    <!-- Two Ways Section with Subject Photos -->
     <section id="solutions" class="section container">
       <div class="section-head">
         <h2 data-i18n="solTitle">Dos maneras de trabajar juntos</h2>
@@ -595,33 +747,49 @@
 
       <div class="cards-grid">
         <div class="offer-card">
-          <div>
-            <span class="eyebrow" data-i18n="b2bTag">Servicio Acompañado</span>
-            <h3 data-i18n="b2bTitle">Asistente de WhatsApp a la medida</h3>
-            <p data-i18n="b2bDesc">Configuramos un asistente entrenado con los precios, horarios y políticas reales de tu clínica, conectado directo a tu calendario.</p>
-            <ul class="checklist">
-              <li data-i18n="b2bF1">Responde textos y audios con tono natural las 24 horas</li>
-              <li data-i18n="b2bF2">Agenda, confirma y reprograma citas en Google Calendar</li>
-              <li data-i18n="b2bF3">Envía recordatorios el día anterior para evitar sillas vacías</li>
-              <li data-i18n="b2bF4">Acompañamiento mensual y ajustes continuos incluidos</li>
-            </ul>
+          <img
+            class="card-cover"
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80"
+            alt="Consultorio odontológico y estético moderno"
+            loading="lazy"
+          />
+          <div class="card-body">
+            <div>
+              <span class="eyebrow" data-i18n="b2bTag">Servicio Acompañado</span>
+              <h3 data-i18n="b2bTitle">Asistente de WhatsApp a la medida</h3>
+              <p data-i18n="b2bDesc">Configuramos un asistente entrenado con los precios, horarios y políticas reales de tu clínica, conectado directo a tu calendario.</p>
+              <ul class="checklist">
+                <li data-i18n="b2bF1">Responde textos y audios con tono natural las 24 horas</li>
+                <li data-i18n="b2bF2">Agenda, confirma y reprograma citas en Google Calendar</li>
+                <li data-i18n="b2bF3">Envía recordatorios el día anterior para evitar sillas vacías</li>
+                <li data-i18n="b2bF4">Acompañamiento mensual y ajustes continuos incluidos</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn" style="text-align:center;" data-i18n="b2bCta">Conversar sobre mi clínica</a>
           </div>
-          <a href="#contact" class="btn" style="text-align:center;" data-i18n="b2bCta">Conversar sobre mi clínica</a>
         </div>
 
         <div class="offer-card">
-          <div>
-            <span class="eyebrow" data-i18n="digTag">Guías y Plantillas (ES / EN)</span>
-            <h3 data-i18n="digTitle">Kits prácticos para instalar por tu cuenta</h3>
-            <p data-i18n="digDesc">Si ya manejas herramientas digitales y quieres ahorrar meses de prueba y error, descarga nuestros flujos listos para usar.</p>
-            <ul class="checklist">
-              <li data-i18n="digF1">Plantillas probadas para n8n y WhatsApp Cloud API</li>
-              <li data-i18n="digF2">Guiones y prompts en español e inglés fáciles de adaptar</li>
-              <li data-i18n="digF3">Videos cortos paso a paso sin tecnicismos innecesarios</li>
-              <li data-i18n="digF4">Descarga inmediata y mejoras futuras sin costo extra</li>
-            </ul>
+          <img
+            class="card-cover"
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80"
+            alt="Espacio de trabajo luminoso con guías y plantillas digitales"
+            loading="lazy"
+          />
+          <div class="card-body">
+            <div>
+              <span class="eyebrow" data-i18n="digTag">Guías y Plantillas (ES / EN)</span>
+              <h3 data-i18n="digTitle">Kits prácticos para instalar por tu cuenta</h3>
+              <p data-i18n="digDesc">Si ya manejas herramientas digitales y quieres ahorrar meses de prueba y error, descarga nuestros flujos listos para usar.</p>
+              <ul class="checklist">
+                <li data-i18n="digF1">Plantillas probadas para n8n y WhatsApp Cloud API</li>
+                <li data-i18n="digF2">Guiones y prompts en español e inglés fáciles de adaptar</li>
+                <li data-i18n="digF3">Videos cortos paso a paso sin tecnicismos innecesarios</li>
+                <li data-i18n="digF4">Descarga inmediata y mejoras futuras sin costo extra</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-secondary" style="text-align:center;" data-i18n="digCta">Ver guías disponibles</a>
           </div>
-          <a href="#contact" class="btn btn-secondary" style="text-align:center;" data-i18n="digCta">Ver guías disponibles</a>
         </div>
       </div>
     </section>
@@ -656,6 +824,8 @@
         heroSubtitle: "Ayudamos a clínicas y negocios de servicios a responder al instante con un asistente cálido y bien entrenado que resuelve dudas y agenda citas—o te damos las plantillas para instalarlo tú mismo.",
         heroBtnPrimary: "Calcular cuánto estás dejando ir",
         heroBtnSecondary: "Conocer las opciones",
+        chatBadge: "WhatsApp · Respuesta en 4 seg",
+        chatPreview: "“¡Hola Laura! Tenemos disponibilidad mañana a las 10:30 a.m. para tu valoración. ¿Te reservo ese espacio?”",
         calcTitle: "¿Cuánto cuesta responder tarde en WhatsApp?",
         calcDesc: "Mueve los controles con los números aproximados de tu consultorio o negocio para ver el impacto real cada mes.",
         lblLeads: "Mensajes nuevos por WhatsApp al mes",
@@ -706,6 +876,8 @@
         heroSubtitle: "We help clinics and service businesses reply within seconds using a warm, well-trained assistant that answers questions and books appointments—or gives you the templates to set it up yourself.",
         heroBtnPrimary: "See what slow replies cost you",
         heroBtnSecondary: "Explore options",
+        chatBadge: "WhatsApp · Replied in 4 sec",
+        chatPreview: "“Hi Laura! We have an opening tomorrow at 10:30 AM for your consultation. Would you like me to reserve that spot?”",
         calcTitle: "What do slow WhatsApp replies actually cost?",
         calcDesc: "Adjust the sliders with your clinic or business averages to see the real monthly impact.",
         lblLeads: "New WhatsApp inquiries per month",
@@ -829,12 +1001,48 @@
       el.addEventListener('input', updateCalculator);
     });
 
-    document.getElementById('leadForm').addEventListener('submit', (e) => {
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const contact = document.getElementById('leadContact').value.trim();
+      const inputEl = document.getElementById('leadContact');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const feedbackEl = document.getElementById('formFeedback');
+      const contact = inputEl.value.trim();
+
       if (!contact) return;
-      document.getElementById('formFeedback').style.display = 'block';
-      document.getElementById('leadContact').value = '';
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === 'es' ? 'Enviando...' : 'Sending...';
+
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contact,
+            language: currentLang,
+            monthlyLeads: inputLeads.value,
+            responseDelay: valDelay.textContent,
+            estimatedMonthlyLoss: outMonthlyLoss.textContent
+          })
+        });
+
+        if (res.ok) {
+          feedbackEl.style.display = 'block';
+          inputEl.value = '';
+        } else {
+          alert(currentLang === 'es'
+            ? 'Hubo un problema al enviar. Intenta de nuevo.'
+            : 'There was an issue submitting. Please try again.');
+        }
+      } catch (err) {
+        alert(currentLang === 'es'
+          ? 'Error de conexión. Verifica tu internet.'
+          : 'Network error. Please check your connection.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     });
 
     applyLanguage('es');
