@@ -21,6 +21,10 @@
       --warm: #b45309;
       --warm-tint: #fffbeb;
       --danger: #be123c;
+      --wa-bg: #efeae2;
+      --wa-header: #075e54;
+      --wa-out: #d9fdd3;
+      --wa-in: #ffffff;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(28, 36, 48, 0.06);
     }
@@ -258,7 +262,7 @@
 
     /* Calculator */
     .calc-section {
-      padding: 2.5rem 0 4.5rem;
+      padding: 2.5rem 0 4rem;
     }
 
     .calc-card {
@@ -392,9 +396,211 @@
       margin-top: 0.3rem;
     }
 
+    /* Live WhatsApp Sample Showcase */
+    .sample-section {
+      padding: 1.5rem 0 4.5rem;
+    }
+
+    .sample-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .sample-grid {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+      }
+    }
+
+    .sample-info h2 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .sample-info p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .scenario-btn.active {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08);
+    }
+
+    .scenario-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .scenario-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* WhatsApp Phone Frame */
+    .wa-phone {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(28, 36, 48, 0.1);
+      background: var(--wa-bg);
+    }
+
+    .wa-header {
+      background: var(--wa-header);
+      color: #ffffff;
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wa-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .wa-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .wa-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .wa-status {
+      font-size: 0.76rem;
+      opacity: 0.88;
+    }
+
+    .wa-sync-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .wa-messages {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-height: 360px;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .msg-patient {
+      align-self: flex-end;
+      background: var(--wa-out);
+      color: #111b21;
+      border-top-right-radius: 2px;
+    }
+
+    .msg-sofia {
+      align-self: flex-start;
+      background: var(--wa-in);
+      color: #111b21;
+      border-top-left-radius: 2px;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      color: #667781;
+      margin-top: 0.3rem;
+    }
+
+    .msg-checks {
+      color: #53bdeb;
+      font-weight: 700;
+    }
+
+    .cal-event-toast {
+      align-self: center;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      width: 92%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .cal-event-toast strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
     /* Human Context Note with Photo */
     .story-section {
-      margin: 1rem 0 4rem;
+      margin: 0.5rem 0 4rem;
     }
 
     .story-card {
@@ -451,7 +657,7 @@
 
     /* Two Ways Section with Card Photos */
     .section {
-      padding: 2.5rem 0 4.5rem;
+      padding: 2rem 0 4.5rem;
     }
 
     .section-head {
@@ -632,7 +838,7 @@
           <p data-i18n="heroSubtitle">Ayudamos a clínicas y negocios de servicios a responder al instante con un asistente cálido y bien entrenado que resuelve dudas y agenda citas—o te damos las plantillas para instalarlo tú mismo.</p>
           <div class="hero-cta">
             <a href="#calculator" class="btn" data-i18n="heroBtnPrimary">Calcular cuánto estás dejando ir</a>
-            <a href="#solutions" class="btn btn-secondary" data-i18n="heroBtnSecondary">Conocer las opciones</a>
+            <a href="#live-sample" class="btn btn-secondary" data-i18n="heroBtnSecondary">Ver ejemplo real en WhatsApp</a>
           </div>
         </div>
 
@@ -722,6 +928,53 @@
       </div>
     </section>
 
+    <!-- Live WhatsApp Conversation Sample -->
+    <section id="live-sample" class="sample-section container">
+      <div class="sample-grid">
+        <div class="sample-info">
+          <span class="pill" data-i18n="sampleBadge">Ejemplo real · Clínica Dental & Estética</span>
+          <h2 data-i18n="sampleTitle">Así atiende Sofía a tus pacientes en WhatsApp</h2>
+          <p data-i18n="sampleDesc">Entrenada con los precios, horarios y dirección de tu clínica, Sofía consulta tu Google Calendar en tiempo real y deja la cita agendada sin intervención humana.</p>
+
+          <div class="scenario-tabs">
+            <button type="button" class="scenario-btn active" data-scenario="booking">
+              <span class="scenario-title" data-i18n="scen1Title">1. Consulta de tarifas y cita para mañana</span>
+              <span class="scenario-sub" data-i18n="scen1Sub">Responde precios en COP, verifica disponibilidad real y agenda en Google Calendar.</span>
+            </button>
+
+            <button type="button" class="scenario-btn" data-scenario="night">
+              <span class="scenario-title" data-i18n="scen2Title">2. Paciente que escribe a las 9:40 p.m.</span>
+              <span class="scenario-sub" data-i18n="scen2Sub">Evita que busque otra clínica mientras recepción está cerrada.</span>
+            </button>
+
+            <button type="button" class="scenario-btn" data-scenario="bilingual">
+              <span class="scenario-title" data-i18n="scen3Title">3. Paciente internacional / turismo dental</span>
+              <span class="scenario-sub" data-i18n="scen3Sub">Detecta automáticamente si escriben en inglés y responde con naturalidad.</span>
+            </button>
+          </div>
+
+          <a href="#contact" class="btn" data-i18n="sampleCta">Probar este mismo asistente en mi WhatsApp</a>
+        </div>
+
+        <div class="wa-phone">
+          <div class="wa-header">
+            <div class="wa-profile">
+              <div class="wa-avatar">S</div>
+              <div>
+                <div class="wa-name" data-i18n="waClinicName">Sofía · Clínica ClaraFlow</div>
+                <div class="wa-status" data-i18n="waOnline">en línea · responde en ~3 seg</div>
+              </div>
+            </div>
+            <span class="wa-sync-pill">Google Calendar ✓</span>
+          </div>
+
+          <div class="wa-messages" id="waChatFeed">
+            <!-- Populated dynamically by script -->
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Human Context Story with Clinic Reception Photo -->
     <section class="story-section container">
       <div class="story-card">
@@ -759,9 +1012,9 @@
               <h3 data-i18n="b2bTitle">Asistente de WhatsApp a la medida</h3>
               <p data-i18n="b2bDesc">Configuramos un asistente entrenado con los precios, horarios y políticas reales de tu clínica, conectado directo a tu calendario.</p>
               <ul class="checklist">
-                <li data-i18n="b2bF1">Responde textos y audios con tono natural las 24 horas</li>
+                <li data-i18n="b2bF1">Responde textos con tono natural y calidez las 24 horas</li>
                 <li data-i18n="b2bF2">Agenda, confirma y reprograma citas en Google Calendar</li>
-                <li data-i18n="b2bF3">Envía recordatorios el día anterior para evitar sillas vacías</li>
+                <li data-i18n="b2bF3">Informa tarifas, ubicación y medios de pago sin errores</li>
                 <li data-i18n="b2bF4">Acompañamiento mensual y ajustes continuos incluidos</li>
               </ul>
             </div>
@@ -782,7 +1035,7 @@
               <h3 data-i18n="digTitle">Kits prácticos para instalar por tu cuenta</h3>
               <p data-i18n="digDesc">Si ya manejas herramientas digitales y quieres ahorrar meses de prueba y error, descarga nuestros flujos listos para usar.</p>
               <ul class="checklist">
-                <li data-i18n="digF1">Plantillas probadas para n8n y WhatsApp Cloud API</li>
+                <li data-i18n="digF1">Plantillas probadas para WhatsApp Cloud API y Google Calendar</li>
                 <li data-i18n="digF2">Guiones y prompts en español e inglés fáciles de adaptar</li>
                 <li data-i18n="digF3">Videos cortos paso a paso sin tecnicismos innecesarios</li>
                 <li data-i18n="digF4">Descarga inmediata y mejoras futuras sin costo extra</li>
@@ -823,7 +1076,7 @@
         heroTitle: "Cuando un paciente escribe por WhatsApp, cada minuto cuenta",
         heroSubtitle: "Ayudamos a clínicas y negocios de servicios a responder al instante con un asistente cálido y bien entrenado que resuelve dudas y agenda citas—o te damos las plantillas para instalarlo tú mismo.",
         heroBtnPrimary: "Calcular cuánto estás dejando ir",
-        heroBtnSecondary: "Conocer las opciones",
+        heroBtnSecondary: "Ver ejemplo real en WhatsApp",
         chatBadge: "WhatsApp · Respuesta en 4 seg",
         chatPreview: "“¡Hola Laura! Tenemos disponibilidad mañana a las 10:30 a.m. para tu valoración. ¿Te reservo ese espacio?”",
         calcTitle: "¿Cuánto cuesta responder tarde en WhatsApp?",
@@ -841,6 +1094,18 @@
         resMonthlyLossTitle: "Ingresos que se escapan cada mes",
         resRecoveredTitle: "Lo que podrías recuperar respondiendo en segundos",
         resCta: "Ver cómo funcionaría en mi negocio",
+        sampleBadge: "Ejemplo real · Clínica Dental & Estética",
+        sampleTitle: "Así atiende Sofía a tus pacientes en WhatsApp",
+        sampleDesc: "Entrenada con los precios, horarios y dirección de tu clínica, Sofía consulta tu Google Calendar en tiempo real y deja la cita agendada sin intervención humana.",
+        scen1Title: "1. Consulta de tarifas y cita para mañana",
+        scen1Sub: "Responde precios en COP, verifica disponibilidad real y agenda en Google Calendar.",
+        scen2Title: "2. Paciente que escribe a las 9:40 p.m.",
+        scen2Sub: "Evita que busque otra clínica mientras recepción está cerrada.",
+        scen3Title: "3. Paciente internacional / turismo dental",
+        scen3Sub: "Detecta automáticamente si escriben en inglés y responde con naturalidad.",
+        sampleCta: "Probar este mismo asistente en mi WhatsApp",
+        waClinicName: "Sofía · Clínica ClaraFlow",
+        waOnline: "en línea · responde en ~3 seg",
         quoteText: "“Tu equipo de recepción no necesita trabajar más horas; necesita dejar de responder 40 veces al día cuánto cuesta una valoración o dónde queda el consultorio, para dedicarse a atender bien a quien ya está en silla.”",
         quoteAuthor: "— Equipo ClaraFlow · Bogotá & Global",
         solTitle: "Dos maneras de trabajar juntos",
@@ -848,15 +1113,15 @@
         b2bTag: "Servicio Acompañado",
         b2bTitle: "Asistente de WhatsApp a la medida",
         b2bDesc: "Configuramos un asistente entrenado con los precios, horarios y políticas reales de tu clínica, conectado directo a tu calendario.",
-        b2bF1: "Responde textos y audios con tono natural las 24 horas",
+        b2bF1: "Responde textos con tono natural y calidez las 24 horas",
         b2bF2: "Agenda, confirma y reprograma citas en Google Calendar",
-        b2bF3: "Envía recordatorios el día anterior para evitar sillas vacías",
+        b2bF3: "Informa tarifas, ubicación y medios de pago sin errores",
         b2bF4: "Acompañamiento mensual y ajustes continuos incluidos",
         b2bCta: "Conversar sobre mi clínica",
         digTag: "Guías y Plantillas (ES / EN)",
         digTitle: "Kits prácticos para instalar por tu cuenta",
         digDesc: "Si ya manejas herramientas digitales y quieres ahorrar meses de prueba y error, descarga nuestros flujos listos para usar.",
-        digF1: "Plantillas probadas para n8n y WhatsApp Cloud API",
+        digF1: "Plantillas probadas para WhatsApp Cloud API y Google Calendar",
         digF2: "Guiones y prompts en español e inglés fáciles de adaptar",
         digF3: "Videos cortos paso a paso sin tecnicismos innecesarios",
         digF4: "Descarga inmediata y mejoras futuras sin costo extra",
@@ -875,7 +1140,7 @@
         heroTitle: "When a patient messages you on WhatsApp, every minute matters",
         heroSubtitle: "We help clinics and service businesses reply within seconds using a warm, well-trained assistant that answers questions and books appointments—or gives you the templates to set it up yourself.",
         heroBtnPrimary: "See what slow replies cost you",
-        heroBtnSecondary: "Explore options",
+        heroBtnSecondary: "See real WhatsApp sample",
         chatBadge: "WhatsApp · Replied in 4 sec",
         chatPreview: "“Hi Laura! We have an opening tomorrow at 10:30 AM for your consultation. Would you like me to reserve that spot?”",
         calcTitle: "What do slow WhatsApp replies actually cost?",
@@ -893,6 +1158,18 @@
         resMonthlyLossTitle: "Monthly revenue slipping away",
         resRecoveredTitle: "What you could recover by replying in seconds",
         resCta: "See how this works for my business",
+        sampleBadge: "Live Sample · Dental & Aesthetic Clinic",
+        sampleTitle: "How Sofía assists your patients on WhatsApp",
+        sampleDesc: "Trained on your clinic's real pricing, hours, and address, Sofía checks your Google Calendar in real time and books the appointment without front-desk bottlenecks.",
+        scen1Title: "1. Pricing inquiry & next-day booking",
+        scen1Sub: "Shares consultation rates, checks real availability, and creates the Google Calendar event.",
+        scen2Title: "2. Patient messaging at 9:40 PM",
+        scen2Sub: "Locks in the appointment overnight before they message another clinic.",
+        scen3Title: "3. International / dental tourism patient",
+        scen3Sub: "Automatically switches to natural English and books seamlessly.",
+        sampleCta: "Test this assistant on my WhatsApp",
+        waClinicName: "Sofía · ClaraFlow Clinic",
+        waOnline: "online · replies in ~3 sec",
         quoteText: "“Your front desk doesn't need to work longer hours; they just need to stop answering 'how much is a consultation?' 40 times a day so they can focus on the patients sitting right in front of them.”",
         quoteAuthor: "— ClaraFlow Team · Bogotá & Global",
         solTitle: "Two ways we can work together",
@@ -900,15 +1177,15 @@
         b2bTag: "Done-With-You Setup",
         b2bTitle: "Custom WhatsApp Receptionist",
         b2bDesc: "We configure an assistant trained on your clinic's real pricing, hours, and policies, connected straight to your calendar.",
-        b2bF1: "Replies naturally to text and voice notes 24/7",
+        b2bF1: "Replies naturally to text messages 24/7",
         b2bF2: "Books, confirms, and reschedules inside Google Calendar",
-        b2bF3: "Sends next-day reminders so you have fewer empty chairs",
+        b2bF3: "Shares pricing, address, and payment methods accurately",
         b2bF4: "Monthly support and ongoing fine-tuning included",
         b2bCta: "Chat about my clinic",
         digTag: "Guides & Templates (EN / ES)",
         digTitle: "Practical toolkits to install yourself",
         digDesc: "If you already enjoy building your own workflows and want to skip months of trial and error, grab our tested templates.",
-        digF1: "Production-tested workflows for n8n & WhatsApp Cloud API",
+        digF1: "Production-tested workflows for WhatsApp Cloud API & Google Calendar",
         digF2: "Bilingual scripts and prompts easy to tailor to your brand",
         digF3: "Short, jargon-free video walkthroughs",
         digF4: "Instant download with future updates included",
@@ -922,7 +1199,129 @@
       }
     };
 
+    const chatScenarios = {
+      booking: [
+        {
+          sender: "patient",
+          text: "Hola, buenas tardes. ¿Cuánto cuesta una valoración y tienen disponibilidad mañana miércoles a las 10:30 am?",
+          time: "3:14 p.m."
+        },
+        {
+          sender: "sofia",
+          text: "¡Hola! Con mucho gusto. La valoración general tiene un valor de $80,000 COP (abonables a tu tratamiento) y revisé nuestra agenda: mañana miércoles a las 10:30 a.m. está disponible. ¿A nombre de quién te reservo ese espacio?",
+          time: "3:14 p.m."
+        },
+        {
+          sender: "patient",
+          text: "A nombre de Carlos Méndez por favor. ¿Aceptan Nequi?",
+          time: "3:15 p.m."
+        },
+        {
+          sender: "calendar",
+          title: "📅 Google Calendar · Cita Confirmada",
+          detail: "Cita: Carlos Méndez - Valoración general · Miércoles 10:30 a.m. (30 min)"
+        },
+        {
+          sender: "sofia",
+          text: "¡Listo, Carlos! Tu cita quedó agendada para mañana miércoles a las 10:30 a.m. en Calle 93 # 14-20, Consultorio 304 (Chicó Norte). Sí, recibimos Nequi, Daviplata, tarjetas y efectivo. Te esperamos 10 minutos antes.",
+          time: "3:15 p.m."
+        }
+      ],
+      night: [
+        {
+          sender: "patient",
+          text: "Hola, ¿hacen limpieza profunda los sábados? Me queda difícil entre semana.",
+          time: "9:42 p.m."
+        },
+        {
+          sender: "sofia",
+          text: "¡Hola! Sí, atendemos los sábados de 8:00 a.m. a 1:00 p.m. La limpieza profunda / profilaxis tiene un valor de $180,000 COP. Este sábado tenemos espacio a las 9:00 a.m. o a las 11:30 a.m. ¿Te gustaría reservar alguno?",
+          time: "9:42 p.m."
+        },
+        {
+          sender: "patient",
+          text: "El de las 9:00 am me sirve perfecto, soy Andrea Gómez.",
+          time: "9:43 p.m."
+        },
+        {
+          sender: "calendar",
+          title: "📅 Google Calendar · Cita Confirmada",
+          detail: "Cita: Andrea Gómez - Limpieza profunda · Sábado 9:00 a.m. (30 min)"
+        },
+        {
+          sender: "sofia",
+          text: "¡Perfecto, Andrea! Quedaste agendada este sábado a las 9:00 a.m. para tu limpieza profunda. Estamos en Calle 93 # 14-20, Consultorio 304. ¡Feliz noche!",
+          time: "9:43 p.m."
+        }
+      ],
+      bilingual: [
+        {
+          sender: "patient",
+          text: "Hi! I'm visiting Bogotá next week and would like to book an LED teeth whitening session. How much is it and do you have Thursday afternoon open?",
+          time: "11:20 a.m."
+        },
+        {
+          sender: "sofia",
+          text: "Hi there! Welcome to Bogotá. Our LED teeth whitening session is $450,000 COP (approx. $112 USD), and we accept all international credit cards. I checked our schedule and Thursday at 2:30 p.m. or 4:00 p.m. is open. May I have your full name to reserve one?",
+          time: "11:20 a.m."
+        },
+        {
+          sender: "patient",
+          text: "David Miller — let's do Thursday at 2:30 pm please!",
+          time: "11:21 a.m."
+        },
+        {
+          sender: "calendar",
+          title: "📅 Google Calendar · Appointment Booked",
+          detail: "Cita: David Miller - LED Teeth Whitening · Thursday 2:30 p.m. (30 min)"
+        },
+        {
+          sender: "sofia",
+          text: "You're all set, David! Your LED whitening appointment is confirmed for Thursday at 2:30 p.m. at Calle 93 # 14-20, Suite 304 (Chicó Norte). Please arrive 10 minutes early.",
+          time: "11:21 a.m."
+        }
+      ]
+    };
+
     let currentLang = 'es';
+    let currentScenario = 'booking';
+
+    function renderChatSample(scenarioKey) {
+      currentScenario = scenarioKey;
+      const feed = document.getElementById('waChatFeed');
+      const items = chatScenarios[scenarioKey] || chatScenarios.booking;
+
+      feed.innerHTML = items.map(item => {
+        if (item.sender === 'calendar') {
+          return `
+            <div class="cal-event-toast">
+              <strong>${item.title}</strong>
+              <span>${item.detail}</span>
+            </div>
+          `;
+        }
+        const isPatient = item.sender === 'patient';
+        return `
+          <div class="msg ${isPatient ? 'msg-patient' : 'msg-sofia'}">
+            <div>${item.text}</div>
+            <div class="msg-meta">
+              <span>${item.time}</span>
+              ${isPatient ? '<span class="msg-checks">✓✓</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-scenario') === scenarioKey);
+      });
+    }
+
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderChatSample(btn.getAttribute('data-scenario'));
+      });
+    });
 
     const inputLeads = document.getElementById('inputLeads');
     const inputDelay = document.getElementById('inputDelay');
@@ -1045,6 +1444,7 @@
       }
     });
 
+    renderChatSample('booking');
     applyLanguage('es');
   </script>
 </body>
