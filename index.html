@@ -1447,5 +1447,121 @@
     renderChatSample('booking');
     applyLanguage('es');
   </script>
+<!-- ClaraFlow Pricing Section -->
+<section id="pricing" class="cf-pricing">
+  <style>
+    .cf-pricing { padding: 4.5rem 1.25rem; background: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .cf-pricing-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .cf-pilot-badge { display: inline-block; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; }
+    .cf-pricing h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+    .cf-pricing-sub { color: #cbd5e1; max-width: 620px; margin: 0 auto 1.75rem; font-size: 1.05rem; line-height: 1.5; }
+    .cf-toggle { display: inline-flex; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 0.25rem; margin-bottom: 2.5rem; }
+    .cf-toggle button { border: 0; background: transparent; color: #cbd5e1; padding: 0.45rem 1.2rem; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+    .cf-toggle button.active { background: #10b981; color: #052e16; }
+    .cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; align-items: stretch; }
+    .cf-card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 2rem 1.5rem; text-align: left; display: flex; flex-direction: column; position: relative; }
+    .cf-card.popular { border-color: #10b981; box-shadow: 0 12px 32px rgba(16, 185, 129, 0.16); }
+    .cf-pop-tag { position: absolute; top: -12px; right: 1.25rem; background: #10b981; color: #052e16; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; text-transform: uppercase; }
+    .cf-card h3 { font-size: 1.35rem; margin: 0 0 0.25rem; }
+    .cf-for { color: #94a3b8; font-size: 0.9rem; margin: 0 0 1.25rem; }
+    .cf-price { font-size: 2.15rem; font-weight: 800; color: #f8fafc; margin: 0; }
+    .cf-price span { font-size: 0.95rem; font-weight: 500; color: #94a3b8; }
+    .cf-setup { font-size: 0.85rem; color: #34d399; margin: 0.4rem 0 1.5rem; }
+    .cf-setup s { color: #64748b; margin-right: 0.35rem; }
+    .cf-features { list-style: none; padding: 0; margin: 0 0 2rem; flex: 1; }
+    .cf-features li { padding: 0.45rem 0; color: #e2e8f0; font-size: 0.95rem; display: flex; gap: 0.5rem; }
+    .cf-features li::before { content: "✓"; color: #10b981; font-weight: 700; }
+    .cf-cta { display: block; text-align: center; text-decoration: none; padding: 0.85rem 1rem; border-radius: 0.65rem; font-weight: 700; background: #334155; color: #f8fafc; transition: all 0.2s; }
+    .cf-cta:hover { background: #475569; }
+    .cf-card.popular .cf-cta { background: #10b981; color: #052e16; }
+    .cf-card.popular .cf-cta:hover { background: #34d399; }
+    .cf-note { margin-top: 2rem; color: #94a3b8; font-size: 0.875rem; }
+  </style>
+
+  <div class="cf-pricing-inner">
+    <div class="cf-pilot-badge">Opening 3 Pilot Spots · 14 Days Free + </body> Setup Fee</div>
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="cf-pricing-sub">Let Sofía answer WhatsApp messages and book appointments directly into your Google Calendar 24/7 — in Spanish and English.</p>
+
+    <div class="cf-toggle" role="tablist" aria-label="Currency selector">
+      <button type="button" class="active" data-currency="COP">COP (Colombia)</button>
+      <button type="button" data-currency="USD">USD (International)</button>
+    </div>
+
+    <div class="cf-grid">
+      <div class="cf-card">
+        <h3>Starter</h3>
+        <p class="cf-for">Independent doctors, dentists &amp; studios</p>
+        <p class="cf-price" data-cop="$190,000" data-usd="$49">$190,000 <span>/ mo</span></p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <ul class="cf-features">
+          <li>1 WhatsApp Business number</li>
+          <li>1 Google Calendar synced</li>
+          <li>Up to 500 AI messages / month</li>
+          <li>Bilingual (Spanish &amp; English)</li>
+          <li>Auto-generated receptionist prompt</li>
+        </ul>
+        <a class="cf-cta" href="#contact">Start 14-Day Free Pilot</a>
+      </div>
+
+      <div class="cf-card popular">
+        <span class="cf-pop-tag">Most Popular</span>
+        <h3>Growth</h3>
+        <p class="cf-for">Active clinics &amp; aesthetic centers</p>
+        <p class="cf-price" data-cop="$349,000" data-usd="$89">$349,000 <span>/ mo</span></p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <ul class="cf-features">
+          <li>1 WhatsApp Business number</li>
+          <li>Up to 3 Google Calendars</li>
+          <li>Up to 2,000 AI messages / month</li>
+          <li>Bilingual (Spanish &amp; English)</li>
+          <li>Custom prompt &amp; menu updates</li>
+          <li>Priority WhatsApp support</li>
+        </ul>
+        <a class="cf-cta" href="#contact">Start 14-Day Free Pilot</a>
+      </div>
+
+      <div class="cf-card">
+        <h3>Pro / Multi-Sede</h3>
+        <p class="cf-for">Multi-location or high-volume teams</p>
+        <p class="cf-price" data-cop="$590,000" data-usd="$149">$590,000 <span>/ mo</span></p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <ul class="cf-features">
+          <li>Up to 3 WhatsApp numbers</li>
+          <li>Up to 10 Google Calendars</li>
+          <li>Up to 6,000 AI messages / month</li>
+          <li>Bilingual (Spanish &amp; English)</li>
+          <li>Fully custom prompt tuning</li>
+          <li>Dedicated onboarding call</li>
+        </ul>
+        <a class="cf-cta" href="#contact">Start 14-Day Free Pilot</a>
+      </div>
+    </div>
+
+    <p class="cf-note">No credit card required to start your 14-day pilot. Pay monthly via Wompi / Nequi / Bancolombia (COP) or Paddle / PayPal (USD). Save 2 months on annual plans.</p>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.cf-toggle button');
+      const prices = document.querySelectorAll('.cf-price');
+      const setups = document.querySelectorAll('.cf-setup s');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const curr = btn.dataset.currency;
+          buttons.forEach(b => b.classList.toggle('active', b === btn));
+          prices.forEach(p => {
+            const val = curr === 'COP' ? p.dataset.cop : p.dataset.usd;
+            p.innerHTML = val + ' <span>/ mo</span>';
+          });
+          setups.forEach(s => {
+            s.textContent = curr === 'COP' ? s.dataset.cop : s.dataset.usd;
+          });
+        });
+      });
+    })();
+  </script>
+</section>
+<!-- End ClaraFlow Pricing Section -->
 </body>
 </html>
