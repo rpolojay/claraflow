@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ClaraFlow · Admin Control Panel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding: 24px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #075e54; }
+    h2 { margin: 0 0 14px; font-size: 16px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, textarea, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    textarea { min-height: 70px; resize: vertical; }
+    button { background: #075e54; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.danger { background: #b91c1c; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    .badge.on { background: #dcfce7; color: #166534; }
+    .badge.off { background: #fee2e2; color: #991b1b; }
+    .note { font-size: 12px; color: #475569; margin-top: 8px; }
+    .status { font-size: 13px; margin-left: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>ClaraFlow · Admin Control Panel</h1>
+      <p class="note">Service account for client Google Calendars: <strong>439658387915-compute@developer.gserviceaccount.com</strong> (permission: <em>Make changes to events</em>)</p>
+      <div class="row" style="margin-top:12px;align-items:end;">
+        <div>
+          <label for="adminKey">Admin API Key (stored only in this tab's sessionStorage)</label>
+          <input id="adminKey" type="password" placeholder="Paste ADMIN_API_KEY" />
+        </div>
+        <div>
+          <button id="loadBtn" type="button">Unlock & Load Clinics</button>
+          <span id="authStatus" class="status"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Add / Edit Clinic</h2>
+      <form id="clinicForm">
+        <div class="row">
+          <div>
+            <label>WhatsApp Phone Number ID *</label>
+            <input id="phoneNumberId" required placeholder="e.g. 987654321012345" />
+          </div>
+          <div>
+            <label>Business / Clinic Name *</label>
+            <input id="businessName" required placeholder="e.g. Clínica Dental Sonrisa" />
+          </div>
+          <div>
+            <label>Google Calendar ID</label>
+            <input id="calendarId" placeholder="primary or xxx@group.calendar.google.com" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Timezone</label>
+            <input id="timezone" value="America/Bogota" />
+          </div>
+          <div>
+            <label>Default Slot (minutes)</label>
+            <input id="slotDurationMinutes" type="number" value="30" min="10" max="240" />
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="active">
+              <option value="true">Active (Live)</option>
+              <option value="false">Paused</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Business Hours</label>
+            <input id="hours" placeholder="Lun-Vie 8am-6pm, Sab 8am-1pm" />
+          </div>
+          <div>
+            <label>Services (comma-separated)</label>
+            <input id="services" placeholder="Valoración odontológica (30 min), Limpieza dental (45 min)" />
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>Custom System Prompt (optional — leave blank to auto-generate Sofía's bilingual prompt)</label>
+          <textarea id="customPrompt" placeholder="Leave blank for automatic bilingual prompt"></textarea>
+        </div>
+        <button type="submit">Save Clinic</button>
+        <button type="button" id="clearFormBtn" class="secondary">Clear Form</button>
+        <span id="formStatus" class="status"></span>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Registered Clinics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Business</th>
+            <th>Phone Number ID</th>
+            <th>Calendar ID</th>
+            <th>Messages</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="clinicsBody">
+          <tr><td colspan="6" style="color:#64748b;">Enter your Admin API Key and click "Unlock & Load Clinics".</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_API_URL = "https://adminclinics-lor56khptq-uc.a.run.app";
+    const keyInput = document.getElementById("adminKey");
+    const authStatus = document.getElementById("authStatus");
+    const formStatus = document.getElementById("formStatus");
+    const tbody = document.getElementById("clinicsBody");
+    const form = document.getElementById("clinicForm");
+
+    let cachedClinics = [];
+
+    const savedKey = sessionStorage.getItem("claraflow_admin_key");
+    if (savedKey) keyInput.value = savedKey;
+
+    function getKey() {
+      const k = keyInput.value.trim();
+      if (k) sessionStorage.setItem("claraflow_admin_key", k);
+      return k;
+    }
+
+    async function loadClinics() {
+      const key = getKey();
+      if (!key) { authStatus.textContent = "Enter key first"; return; }
+      authStatus.textContent = "Loading...";
+      try {
+        const res = await fetch(ADMIN_API_URL, {
+          headers: { "x-admin-key": key }
+        });
+        if (!res.ok) throw new Error("Unauthorized or error (" + res.status + ")");
+        const data = await res.json();
+        cachedClinics = data.clinics || [];
+        renderTable();
+        authStatus.textContent = `Loaded ${cachedClinics.length} clinic(s)`;
+      } catch (err) {
+        authStatus.textContent = err.message;
+      }
+    }
+
+    function renderTable() {
+      if (!cachedClinics.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:#64748b;">No clinics found yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cachedClinics.map((c) => {
+        const isOn = c.active !== false;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.businessName || "(Unnamed)")}</strong></td>
+            <td><code>${escapeHtml(c.id)}</code></td>
+            <td>${escapeHtml(c.calendarId || "-")}</td>
+            <td>${c.totalMessagesHandled || 0}</td>
+            <td><span class="badge ${isOn ? "on" : "off"}">${isOn ? "ACTIVE" : "PAUSED"}</span></td>
+            <td style="display:flex;gap:6px;">
+              <button type="button" class="secondary" onclick="editClinic('${escapeAttr(c.id)}')">Edit</button>
+              <button type="button" class="${isOn ? "danger" : ""}" onclick="toggleClinic('${escapeAttr(c.id)}', ${!isOn})">
+                ${isOn ? "Pause" : "Resume"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/[^0-9a-zA-Z_-]/g, "");
+    }
+
+    window.editClinic = function (id) {
+      const c = cachedClinics.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("phoneNumberId").value = c.id;
+      document.getElementById("businessName").value = c.businessName || "";
+      document.getElementById("calendarId").value = c.calendarId || "";
+      document.getElementById("timezone").value = c.timezone || "America/Bogota";
+      document.getElementById("slotDurationMinutes").value = c.slotDurationMinutes || 30;
+      document.getElementById("hours").value = c.hours || "";
+      document.getElementById("services").value = c.services || "";
+      document.getElementById("active").value = c.active === false ? "false" : "true";
+      document.getElementById("customPrompt").value = c.systemPrompt || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleClinic = async function (id, nextState) {
+      const key = getKey();
+      if (!key) return;
+      const res = await fetch(ADMIN_API_URL, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({ phoneNumberId: id, active: nextState })
+      });
+      if (res.ok) await loadClinics();
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = getKey();
+      if (!key) { formStatus.textContent = "Enter Admin API Key above first"; return; }
+      formStatus.textContent = "Saving...";
+      const payload = {
+        phoneNumberId: document.getElementById("phoneNumberId").value.trim(),
+        businessName: document.getElementById("businessName").value.trim(),
+        calendarId: document.getElementById("calendarId").value.trim(),
+        timezone: document.getElementById("timezone").value.trim(),
+        slotDurationMinutes: Number(document.getElementById("slotDurationMinutes").value) || 30,
+        hours: document.getElementById("hours").value.trim(),
+        services: document.getElementById("services").value.trim(),
+        active: document.getElementById("active").value === "true",
+        customPrompt: document.getElementById("customPrompt").value.trim()
+      };
+      const res = await fetch(ADMIN_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": key },
+        body: JSON.stringify(payload)
+      });
+      formStatus.textContent = res.ok ? "Saved!" : "Error saving (" + res.status + ")";
+      if (res.ok) await loadClinics();
+    });
+
+    document.getElementById("clearFormBtn").addEventListener("click", () => {
+      form.reset();
+      document.getElementById("timezone").value = "America/Bogota";
+      document.getElementById("slotDurationMinutes").value = "30";
+      formStatus.textContent = "";
+    });
+
+    document.getElementById("loadBtn").addEventListener("click", loadClinics);
+  </script>
+</body>
+</html>
