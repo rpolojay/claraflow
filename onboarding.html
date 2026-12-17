@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activar Piloto · ClaraFlow</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.5; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+    h1 { font-size: 1.85rem; margin: 0 0 0.5rem; }
+    p.sub { color: #cbd5e1; margin: 0 0 2rem; font-size: 0.98rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 1.75rem 1.5rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 1.1rem 0 0.35rem; color: #e2e8f0; }
+    label:first-of-type { margin-top: 0; }
+    input, textarea { width: 100%; padding: 0.7rem 0.85rem; border-radius: 0.5rem; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem; font-family: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    .cal-box { margin-top: 1.25rem; background: #0f172a; border: 1px dashed #334155; border-radius: 0.65rem; padding: 1rem; font-size: 0.88rem; color: #cbd5e1; }
+    .copy-row { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .copy-row code { flex: 1; background: #1e293b; padding: 0.5rem 0.7rem; border-radius: 0.4rem; color: #34d399; font-size: 0.82rem; word-break: break-all; }
+    .btn-copy { background: #334155; color: #f8fafc; border: 0; border-radius: 0.4rem; padding: 0.5rem 0.9rem; cursor: pointer; font-weight: 600; }
+    .btn-submit { width: 100%; margin-top: 1.5rem; background: #10b981; color: #052e16; border: 0; border-radius: 0.65rem; padding: 0.9rem; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .btn-submit:hover { background: #34d399; }
+    .note { text-align: center; color: #94a3b8; font-size: 0.82rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Piloto Gratuito · 14 Días · \ Configuración</span>
+    <h1>Activa a Sofía en tu clínica</h1>
+    <p class="sub">Completa estos datos en menos de 1 minuto y dejamos tu asistente virtual lista para agendar citas por WhatsApp en tu Google Calendar.</p>
+
+    <form id="onboardingForm" class="card">
+      <label for="clinicName">Nombre de la clínica o negocio *</label>
+      <input id="clinicName" required placeholder="Ej. Clínica Dental Sonrisa" />
+
+      <label for="contactEmail">Correo electrónico de contacto *</label>
+      <input id="contactEmail" type="email" required placeholder="Ej. recepcion@tuclinica.com" />
+
+      <label for="hours">Horarios de atención *</label>
+      <input id="hours" required placeholder="Ej. Lun-Vie 8am-6pm, Sáb 8am-1pm" />
+
+      <label for="services">Servicios principales (con duración o precio) *</label>
+      <textarea id="services" required placeholder="Ej. Valoración odontológica (30 min, \.000), Limpieza profunda (45 min, \.000)"></textarea>
+
+      <div class="cal-box">
+        <strong>Paso opcional (puedes hacerlo ahora o en la llamada):</strong><br />
+        Comparte tu Google Calendar con este correo con permiso <em>"Hacer cambios en eventos"</em>:
+        <div class="copy-row">
+          <code id="saEmail">439658387915-compute@developer.gserviceaccount.com</code>
+          <button type="button" class="btn-copy" onclick="copyEmail()">Copiar</button>
+        </div>
+      </div>
+
+      <label for="calendarId">Google Calendar ID (opcional)</label>
+      <input id="calendarId" placeholder="primary o xxxx@group.calendar.google.com" />
+
+      <button type="submit" class="btn-submit">Enviar datos y activar mi piloto por WhatsApp</button>
+      <p class="note">Sin tarjeta de crédito. Puedes revocar el acceso a tu calendario en cualquier momento.</p>
+    </form>
+  </div>
+
+  <script>
+    function copyEmail() {
+      const text = document.getElementById('saEmail').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.querySelector('.btn-copy');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    }
+
+    document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const msg = [
+        'Hola Raul, ya completé los datos para activar el piloto gratuito de 14 días de ClaraFlow:',
+        '',
+        '• Clínica: ' + document.getElementById('clinicName').value.trim(),
+        '• Correo: ' + document.getElementById('contactEmail').value.trim(),
+        '• Horario: ' + document.getElementById('hours').value.trim(),
+        '• Servicios: ' + document.getElementById('services').value.trim(),
+        '• Calendar ID: ' + (document.getElementById('calendarId').value.trim() || 'Por compartir en llamada')
+      ].join('\n');
+
+      const url = 'https://wa.me/=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
