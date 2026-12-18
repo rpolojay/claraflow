@@ -1589,7 +1589,19 @@
       const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, sessionId, lang: (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'auto' })
+        body: JSON.stringify({
+          message,
+          sessionId,
+          lang: (function () {
+            const key = 'claraflow_demo_lang_' + sessionId;
+            if (typeof currentLang !== 'undefined' && currentLang === 'en') { sessionStorage.setItem(key, 'en'); return 'en'; }
+            const looksEn = /\b(hi|hello|hey|ok|okay|yes|yeah|sure|please|give|me|my|need|want|have|can|could|would|what|when|where|how|price|cost|appointment|book|schedule|assessment|assesment|demo|toothache|dentist|dental|dermatologist|cleaning|tomorrow|today|time|slot|thanks|thank you|nope|no)\b/i.test(message);
+            const looksEs = /[áéíóúñ¿¡]|\b(hola|necesito|quiero|cita|gracias|mañana|hoy|dolor|limpieza|odontol|dentista|hora|día|por favor|sí)\b/i.test(message);
+            if (looksEn && !looksEs) { sessionStorage.setItem(key, 'en'); return 'en'; }
+            if (looksEs && !looksEn) { sessionStorage.setItem(key, 'es'); return 'es'; }
+            return sessionStorage.getItem(key) || 'auto';
+          })()
+        })
       });
       const data = await res.json();
       typing.remove();
