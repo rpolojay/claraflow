@@ -89,6 +89,14 @@
             <label>Services (comma-separated)</label>
             <input id="services" placeholder="Valoración odontológica (30 min), Limpieza dental (45 min)" />
           </div>
+          <div>
+            <label>Address / Virtual Link</label>
+            <input id="address" placeholder="Calle 123 #45-67, Bogotá or https://meet.google.com/..." />
+          </div>
+          <div>
+            <label>Payment Methods</label>
+            <input id="paymentMethods" placeholder="Efectivo, tarjeta, transferencia, Nequi" />
+          </div>
         </div>
         <div style="margin-bottom:12px;">
           <label>Custom System Prompt (optional — leave blank to auto-generate Sofía's bilingual prompt)</label>
@@ -199,6 +207,8 @@
       document.getElementById("slotDurationMinutes").value = c.slotDurationMinutes || 30;
       document.getElementById("hours").value = c.hours || "";
       document.getElementById("services").value = c.services || "";
+      document.getElementById("address").value = c.address || "";
+      document.getElementById("paymentMethods").value = c.paymentMethods || "";
       document.getElementById("active").value = c.active === false ? "false" : "true";
       document.getElementById("customPrompt").value = c.systemPrompt || "";
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -228,6 +238,8 @@
         slotDurationMinutes: Number(document.getElementById("slotDurationMinutes").value) || 30,
         hours: document.getElementById("hours").value.trim(),
         services: document.getElementById("services").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        paymentMethods: document.getElementById("paymentMethods").value.trim(),
         active: document.getElementById("active").value === "true",
         customPrompt: document.getElementById("customPrompt").value.trim()
       };
