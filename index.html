@@ -1414,7 +1414,7 @@
       submitBtn.textContent = currentLang === 'es' ? 'Enviando...' : 'Sending...';
 
       try {
-        const res = await fetch('/api/lead', {
+        const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/captureLead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
