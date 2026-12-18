@@ -1589,7 +1589,7 @@
       const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, sessionId })
+        body: JSON.stringify({ message, sessionId, lang: (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'auto' })
       });
       const data = await res.json();
       typing.remove();
