@@ -1605,7 +1605,7 @@
       });
       const data = await res.json();
       typing.remove();
-      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+      addMsg(res.ok && data && data.reply ? data.reply : 'I couldn't respond right now. Please try again in a moment.', false);
     } catch (err) {
       console.error('webDemoChat error:', err);
       typing.remove();
