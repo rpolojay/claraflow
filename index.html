@@ -1593,7 +1593,7 @@
       });
       const data = await res.json();
       typing.remove();
-      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+      addMsg(res.ok && data && data.reply ? data.reply : (res.status === 429 ? (currentLang === 'en' ? 'Demo limit reached. Refresh in a new tab or book a full demo!' : 'Alcanzaste el límite de mensajes de la demo. ¡Abre una nueva pestaña o agenda una demo completa!') : (currentLang === 'en' ? 'I could not respond right now. Please try again.' : 'No pude responder en este momento.')), false);
     } catch (err) {
       console.error('webDemoChat error:', err);
       typing.remove();
