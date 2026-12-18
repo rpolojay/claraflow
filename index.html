@@ -971,6 +971,7 @@
           <div class="wa-messages" id="waChatFeed">
             <!-- Populated dynamically by script -->
           </div>
+          <form id="waDemoForm" style="display:flex;gap:8px;padding:10px;background:#efeae2;border-top:1px solid #d1d7db;"><input id="waDemoInput" type="text" autocomplete="off" placeholder="Escribe aquí para probar a Sofía en vivo..." style="flex:1;padding:9px 12px;border:1px solid #cbd5e1;border-radius:20px;font-size:14px;background:#fff;" /><button type="submit" id="waDemoSend" style="padding:9px 16px;border:none;border-radius:20px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Enviar</button></form>
         </div>
       </div>
     </section>
@@ -1485,7 +1486,59 @@
   </style>
 
   <div class="cf-pricing-inner">
-    <div class="cf-pilot-badge">Opening 3 Pilot Spots · 14 Days Free + </body> Setup Fee</div>
+    <div class="cf-pilot-badge">Opening 3 Pilot Spots · 14 Days Free + <script>
+(function () {
+  const form = document.getElementById('waDemoForm');
+  const input = document.getElementById('waDemoInput');
+  const sendBtn = document.getElementById('waDemoSend');
+  const feed = document.getElementById('waChatFeed');
+  if (!form || !input || !sendBtn || !feed) return;
+  let sessionId = localStorage.getItem('claraflow_demo_session_id');
+  if (!sessionId) {
+    sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('claraflow_demo_session_id', sessionId);
+  }
+  function addMsg(text, isUser) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin:6px 0;';
+    const b = document.createElement('div');
+    b.textContent = text;
+    b.style.cssText = 'max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:' + (isUser ? '#d9fdd3' : '#fff') + ';color:#111827;box-shadow:0 1px 1px rgba(0,0,0,0.08);';
+    row.appendChild(b);
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    return row;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMsg(message, true);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    const typing = addMsg('Sofía está escribiendo...', false);
+    try {
+      const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId })
+      });
+      const data = await res.json();
+      typing.remove();
+      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+    } catch (_) {
+      typing.remove();
+      addMsg('Error de conexión. Intenta de nuevo.', false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+</body> Setup Fee</div>
     <h2>Simple, Transparent Pricing</h2>
     <p class="cf-pricing-sub">Let Sofía answer WhatsApp messages and book appointments directly into your Google Calendar 24/7 — in Spanish and English.</p>
 
@@ -1499,7 +1552,59 @@
         <h3>Starter</h3>
         <p class="cf-for">Independent doctors, dentists &amp; studios</p>
         <p class="cf-price" data-cop="$190,000" data-usd="$49">$190,000 <span>/ mo</span></p>
-        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> <script>
+(function () {
+  const form = document.getElementById('waDemoForm');
+  const input = document.getElementById('waDemoInput');
+  const sendBtn = document.getElementById('waDemoSend');
+  const feed = document.getElementById('waChatFeed');
+  if (!form || !input || !sendBtn || !feed) return;
+  let sessionId = localStorage.getItem('claraflow_demo_session_id');
+  if (!sessionId) {
+    sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('claraflow_demo_session_id', sessionId);
+  }
+  function addMsg(text, isUser) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin:6px 0;';
+    const b = document.createElement('div');
+    b.textContent = text;
+    b.style.cssText = 'max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:' + (isUser ? '#d9fdd3' : '#fff') + ';color:#111827;box-shadow:0 1px 1px rgba(0,0,0,0.08);';
+    row.appendChild(b);
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    return row;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMsg(message, true);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    const typing = addMsg('Sofía está escribiendo...', false);
+    try {
+      const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId })
+      });
+      const data = await res.json();
+      typing.remove();
+      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+    } catch (_) {
+      typing.remove();
+      addMsg('Error de conexión. Intenta de nuevo.', false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+</body> setup during pilot</p>
         <ul class="cf-features">
           <li>1 WhatsApp Business number</li>
           <li>1 Google Calendar synced</li>
@@ -1515,7 +1620,59 @@
         <h3>Growth</h3>
         <p class="cf-for">Active clinics &amp; aesthetic centers</p>
         <p class="cf-price" data-cop="$349,000" data-usd="$89">$349,000 <span>/ mo</span></p>
-        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> <script>
+(function () {
+  const form = document.getElementById('waDemoForm');
+  const input = document.getElementById('waDemoInput');
+  const sendBtn = document.getElementById('waDemoSend');
+  const feed = document.getElementById('waChatFeed');
+  if (!form || !input || !sendBtn || !feed) return;
+  let sessionId = localStorage.getItem('claraflow_demo_session_id');
+  if (!sessionId) {
+    sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('claraflow_demo_session_id', sessionId);
+  }
+  function addMsg(text, isUser) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin:6px 0;';
+    const b = document.createElement('div');
+    b.textContent = text;
+    b.style.cssText = 'max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:' + (isUser ? '#d9fdd3' : '#fff') + ';color:#111827;box-shadow:0 1px 1px rgba(0,0,0,0.08);';
+    row.appendChild(b);
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    return row;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMsg(message, true);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    const typing = addMsg('Sofía está escribiendo...', false);
+    try {
+      const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId })
+      });
+      const data = await res.json();
+      typing.remove();
+      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+    } catch (_) {
+      typing.remove();
+      addMsg('Error de conexión. Intenta de nuevo.', false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+</body> setup during pilot</p>
         <ul class="cf-features">
           <li>1 WhatsApp Business number</li>
           <li>Up to 3 Google Calendars</li>
@@ -1531,7 +1688,59 @@
         <h3>Pro / Multi-Sede</h3>
         <p class="cf-for">Multi-location or high-volume teams</p>
         <p class="cf-price" data-cop="$590,000" data-usd="$149">$590,000 <span>/ mo</span></p>
-        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> </body> setup during pilot</p>
+        <p class="cf-setup"><s data-cop="$150,000 COP" data-usd="$49 USD">$150,000 COP</s> <script>
+(function () {
+  const form = document.getElementById('waDemoForm');
+  const input = document.getElementById('waDemoInput');
+  const sendBtn = document.getElementById('waDemoSend');
+  const feed = document.getElementById('waChatFeed');
+  if (!form || !input || !sendBtn || !feed) return;
+  let sessionId = localStorage.getItem('claraflow_demo_session_id');
+  if (!sessionId) {
+    sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('claraflow_demo_session_id', sessionId);
+  }
+  function addMsg(text, isUser) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin:6px 0;';
+    const b = document.createElement('div');
+    b.textContent = text;
+    b.style.cssText = 'max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:' + (isUser ? '#d9fdd3' : '#fff') + ';color:#111827;box-shadow:0 1px 1px rgba(0,0,0,0.08);';
+    row.appendChild(b);
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    return row;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMsg(message, true);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    const typing = addMsg('Sofía está escribiendo...', false);
+    try {
+      const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId })
+      });
+      const data = await res.json();
+      typing.remove();
+      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+    } catch (_) {
+      typing.remove();
+      addMsg('Error de conexión. Intenta de nuevo.', false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+</body> setup during pilot</p>
         <ul class="cf-features">
           <li>Up to 3 WhatsApp numbers</li>
           <li>Up to 10 Google Calendars</li>
@@ -1569,5 +1778,57 @@
   </script>
 </section>
 <!-- End ClaraFlow Pricing Section -->
+<script>
+(function () {
+  const form = document.getElementById('waDemoForm');
+  const input = document.getElementById('waDemoInput');
+  const sendBtn = document.getElementById('waDemoSend');
+  const feed = document.getElementById('waChatFeed');
+  if (!form || !input || !sendBtn || !feed) return;
+  let sessionId = localStorage.getItem('claraflow_demo_session_id');
+  if (!sessionId) {
+    sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('claraflow_demo_session_id', sessionId);
+  }
+  function addMsg(text, isUser) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:' + (isUser ? 'flex-end' : 'flex-start') + ';margin:6px 0;';
+    const b = document.createElement('div');
+    b.textContent = text;
+    b.style.cssText = 'max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:' + (isUser ? '#d9fdd3' : '#fff') + ';color:#111827;box-shadow:0 1px 1px rgba(0,0,0,0.08);';
+    row.appendChild(b);
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    return row;
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMsg(message, true);
+    input.value = '';
+    input.disabled = true;
+    sendBtn.disabled = true;
+    const typing = addMsg('Sofía está escribiendo...', false);
+    try {
+      const res = await fetch('https://us-central1-claraflow-bot.cloudfunctions.net/webDemoChat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sessionId })
+      });
+      const data = await res.json();
+      typing.remove();
+      addMsg(res.ok && data && data.reply ? data.reply : 'No pude responder en este momento.', false);
+    } catch (_) {
+      typing.remove();
+      addMsg('Error de conexión. Intenta de nuevo.', false);
+    } finally {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
 </body>
 </html>
