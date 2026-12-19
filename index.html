@@ -815,6 +815,128 @@
       font-size: 0.88rem;
     }
   </style>
+<!-- claraflow-clinical-theme -->
+<style id="claraflow-clinical-theme">
+  :root {
+    --cf-bg: #F8FAFC;
+    --cf-surface: #FFFFFF;
+    --cf-ink: #0F172A;
+    --cf-muted: #475569;
+    --cf-border: rgba(15, 23, 42, 0.09);
+    --cf-accent: #0F766E;
+    --cf-accent-hover: #115E59;
+    --cf-accent-soft: #F0FDFA;
+    --cf-radius: 16px;
+  }
+
+  body {
+    background-color: var(--cf-bg) !important;
+    color: var(--cf-ink) !important;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Generous vertical rhythm */
+  section.container {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  h1, h2, h3 {
+    color: var(--cf-ink);
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    color: var(--cf-muted);
+  }
+
+  /* Primary & secondary buttons */
+  .btn {
+    background: var(--cf-accent) !important;
+    color: #FFFFFF !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.18) !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--cf-accent-hover) !important;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--cf-surface) !important;
+    color: var(--cf-ink) !important;
+    border: 1px solid var(--cf-border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Single remaining offer card centered cleanly */
+  .offers-grid,
+  .offer-grid,
+  .cards-grid {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .offer-card:not([style*="display:none"]) {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto !important;
+    background: var(--cf-surface) !important;
+    border: 1px solid var(--cf-border) !important;
+    border-radius: var(--cf-radius) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05) !important;
+    overflow: hidden;
+  }
+
+  /* Hide generic stock cover inside offer card for a cleaner clinical look */
+  .offer-card .card-cover {
+    display: none !important;
+  }
+
+  .offer-card .card-body {
+    padding: 2.5rem !important;
+  }
+
+  .offer-card .eyebrow {
+    display: inline-block;
+    background: var(--cf-accent-soft) !important;
+    color: var(--cf-accent) !important;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-card {
+    background: var(--cf-surface) !important;
+    border: 1px solid var(--cf-border) !important;
+    border-radius: var(--cf-radius) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05) !important;
+    padding: 2.75rem !important;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    section.container {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    .offer-card .card-body,
+    .contact-card {
+      padding: 1.5rem !important;
+    }
+  }
+</style>
+<!-- /claraflow-clinical-theme -->
 </head>
 <body>
 
@@ -1612,4 +1734,5 @@
 </script>
 </body>
 </html>
+
 
